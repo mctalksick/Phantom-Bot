@@ -15,7 +15,7 @@ const config = {
   SESSION_ID: cleanEnv("SESSION_ID"),
 
   GEMINI_API_KEY: cleanEnv("GEMINI_API_KEY"),
-  GEMINI_MODEL: process.env.GEMINI_MODEL || "gemini-flash-latest",
+  GEMINI_MODEL: process.env.GEMINI_MODEL || "gemini-2.5-flash",
   GROK_API_KEY: cleanEnv("GROK_API_KEY") || cleanEnv("GROQ_API_KEY"),
   GROK_MODEL: process.env.GROK_MODEL || "openai/gpt-oss-20b",
   OPENAI_API_KEY: cleanEnv("OPENAI_API_KEY"),
@@ -27,7 +27,7 @@ const config = {
   DEEPSEEK_API_KEY: cleanEnv("DEEPSEEK_API_KEY"),
   DEEPSEEK_MODEL: process.env.DEEPSEEK_MODEL || "deepseek-v4-pro",
   OPENROUTER_API_KEY: cleanEnv("OPENROUTER_API_KEY"),
-  OPENROUTER_MODEL: process.env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct:free",
+  OPENROUTER_MODEL: process.env.OPENROUTER_MODEL || "openrouter/free",
   TOGETHER_API_KEY: cleanEnv("TOGETHER_API_KEY"),
   LLAMA_MODEL: process.env.LLAMA_MODEL || "meta-llama/Llama-3.3-70B-Instruct-Turbo",
   MISTRAL_API_KEY: cleanEnv("MISTRAL_API_KEY"),
