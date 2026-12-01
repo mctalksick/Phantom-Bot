@@ -5,11 +5,11 @@ const identity = require("./lib/identity");
 const cleanEnv = (key) => (process.env[key] || "").replace(/[^\x20-\x7E]/g, "").trim();
 
 const config = {
-  BOT_NAME: identity.BOT_NAME,
+  BOT_NAME: cleanEnv("BOT_NAME") || "Mchinku_Bot",
   BOT_VERSION: identity.BOT_VERSION,
-  OWNER_NUMBER: cleanEnv("OWNER_NUMBER") ||254759148318 identity.OWNER_NUMBER,
+  OWNER_NUMBER: cleanEnv("OWNER_NUMBER") || "254759148318",
   CHANNEL_LINK: identity.CHANNEL_LINK,
-  MENU_IMAGE_URL: identity.MENU_IMAGE_URL,
+  MENU_IMAGE_URL: cleanEnv("MENU_IMAGE_URL") || "https://i.ibb.co/TBsbZmwg/IMG-20241224-WA0010-2.jpg",
 
   PREFIX: process.env.PREFIX || ".",
   SESSION_ID: cleanEnv("SESSION_ID"),
@@ -38,9 +38,9 @@ const config = {
   ELEVENLABS_API_KEY: cleanEnv("ELEVENLABS_API_KEY"),
   FISH_AUDIO_API_KEY: cleanEnv("FISH_AUDIO_API_KEY") || cleanEnv("FISH_API_KEY"),
 
-  TIMEZONE: process.env.TIMEZONE || "Africa/Lagos",
-  AUTO_READ: process.env.AUTO_READ === "true" || false,
-  AUTO_TYPING: process.env.AUTO_TYPING === "true" || false,
+  TIMEZONE: process.env.TIMEZONE || "Africa/Nairobi",
+  AUTO_READ: process.env.AUTO_READ === "true",
+  AUTO_TYPING: process.env.AUTO_TYPING === "true",
   AUTO_RECONNECT: process.env.AUTO_RECONNECT !== "false",
 
   SESSION_DIR: "./sessions",
@@ -78,9 +78,19 @@ function validateConfig() {
     console.log("");
   }
 
-  const aiKeys = ["GEMINI_API_KEY", "GROK_API_KEY", "OPENAI_API_KEY", "CLAUDE_API_KEY", "DEEPSEEK_API_KEY", "PERPLEXITY_API_KEY", "TOGETHER_API_KEY", "MISTRAL_API_KEY"];
-  const activeAI = aiKeys.filter(k => config[k]).length;
-  console.log(`  🤖 AI models configured: ${activeAI}/${aiKeys.length}`);
+  const aiKeys = [
+    "GEMINI_API_KEY",
+    "GROK_API_KEY",
+    "OPENAI_API_KEY",
+    "CLAUDE_API_KEY",
+    "DEEPSEEK_API_KEY",
+    "PERPLEXITY_API_KEY",
+    "OPENROUTER_API_KEY",
+    "TOGETHER_API_KEY",
+    "MISTRAL_API_KEY",
+  ];
+  const activeAI = aiKeys.filter((k) => config[k]).length;
+  console.log(`  🤖 ${config.BOT_NAME} | AI models configured: ${activeAI}/${aiKeys.length}`);
   console.log(`  📌 Prefix: "${config.PREFIX}" | Timezone: ${config.TIMEZONE}`);
   console.log(`  📖 Auto-read: ${config.AUTO_READ} | Auto-typing: ${config.AUTO_TYPING}\n`);
 }
