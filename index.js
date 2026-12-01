@@ -17,14 +17,13 @@ if (PORT) {
   });
 }
 
-
 console.log(`
- ██████╗ ██╗  ██╗ █████╗ ███╗   ██╗████████╗ ██████╗ ███╗   ███╗
- ██╔══██╗██║  ██║██╔══██╗████╗  ██║╚══██╔══╝██╔═══██╗████╗ ████║
- ██████╔╝███████║███████║██╔██╗ ██║   ██║   ██║   ██║██╔████╔██║
- ██╔═══╝ ██╔══██║██╔══██║██║╚██╗██║   ██║   ██║   ██║██║╚██╔╝██║
- ██║     ██║  ██║██║  ██║██║ ╚████║   ██║   ╚██████╔╝██║ ╚═╝ ██║
- ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝ ╚═╝     ╚═╝
+ ███╗   ███╗ ██████╗██╗  ██╗██╗███╗   ██╗██╗  ██╗██╗   ██╗
+ ████╗ ████║██╔════╝██║  ██║██║████╗  ██║██║ ██╔╝██║   ██║
+ ██╔████╔██║██║     ███████║██║██╔██╗ ██║█████╔╝ ██║   ██║
+ ██║╚██╔╝██║██║     ██╔══██║██║██║╚██╗██║██╔═██╗ ██║   ██║
+ ██║ ╚═╝ ██║╚██████╗██║  ██║██║██║ ╚████║██║  ██╗╚██████╔╝
+ ╚═╝     ╚═╝ ╚═════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝ ╚═════╝ 
                     B O T   v${config.BOT_VERSION}
 `);
 
@@ -62,8 +61,8 @@ async function main() {
       console.log("[Main] Found existing session files in sessions/ folder.");
     } else {
       console.log("[Main] ❌ No session found and no SESSION_ID provided in config / .env.");
-      console.log("[Main] Please use the web pairing portal (phantom-session-web.onrender.com) to get a SESSION_ID.");
-      console.log("[Main] Then paste it into your .env / config.js and restart.");
+      console.log("[Main] Please generate a valid SESSION_ID and add it to your .env / Render environment variables.");
+      console.log("[Main] Then restart the bot.");
       return;
     }
 
@@ -79,7 +78,6 @@ async function main() {
   }
 }
 
-
 process.on("uncaughtException", (err) => {
   console.error("[Main] Uncaught Exception:", err.message);
 });
@@ -87,6 +85,5 @@ process.on("uncaughtException", (err) => {
 process.on("unhandledRejection", (reason) => {
   console.error("[Main] Unhandled Rejection:", reason);
 });
-
 
 main();
