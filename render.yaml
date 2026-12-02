@@ -1,6 +1,6 @@
 services:
   - type: worker
-    name: phantom-bot
+    name: Mchinku_Bot
     runtime: node
     plan: free
     buildCommand: npm install
