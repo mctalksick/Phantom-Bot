@@ -1,19 +1,19 @@
 {
-  "name": "phantom-bot",
+  "name": "mchinku-bot",
   "version": "6.0.0",
-  "description": "PHANTOM BOT - WhatsApp Bot",
+  "description": "Mchinku_Bot - WhatsApp Bot",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
+    "start": "node --max-http-header-size=65536 index.js",
+    "dev": "nodemon --max-http-header-size=65536 index.js"
   },
   "keywords": [
     "whatsapp",
     "bot",
     "baileys",
-    "phantom"
+    "mchinku"
   ],
-  "author": "Phantom Bot",
+  "author": "Mchinku Devs",
   "license": "MIT",
   "dependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
