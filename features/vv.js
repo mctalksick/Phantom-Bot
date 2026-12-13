@@ -1,4 +1,3 @@
-const { downloadMediaMessage } = require("@whiskeysockets/baileys");
 const viewOnceStore = require("../lib/viewOnceStore");
 const config = require("../config");
 
@@ -13,10 +12,15 @@ module.exports = {
     if (!jid) return;
 
     const prefix = ctx.prefix || ctx.PREFIX || config.PREFIX || ".";
-    const quotedMessage =
-      msg?.message?.extendedTextMessage?.contextInfo?.quotedMessage ||
-      msg?.message?.imageMessage?.contextInfo?.quotedMessage ||
-      msg?.message?.videoMessage?.contextInfo?.quotedMessage;
+    const contextInfo =
+      msg?.message?.extendedTextMessage?.contextInfo ||
+      msg?.message?.imageMessage?.contextInfo ||
+      msg?.message?.videoMessage?.contextInfo ||
+      msg?.message?.audioMessage?.contextInfo ||
+      msg?.message?.documentMessage?.contextInfo ||
+      msg?.message?.buttonsResponseMessage?.contextInfo ||
+      msg?.message?.templateButtonReplyMessage?.contextInfo;
+    const quotedMessage = contextInfo?.quotedMessage;
 
     if (!quotedMessage) {
       await sock.sendMessage(jid, {
@@ -26,9 +30,7 @@ module.exports = {
     }
 
     try {
-      const stanzaId =
-        msg?.message?.extendedTextMessage?.contextInfo?.stanzaId ||
-        msg?.key?.id;
+      const stanzaId = contextInfo?.stanzaId || null;
       let cached = stanzaId ? viewOnceStore.getViewOnce(stanzaId) : null;
 
       if (!cached) {
@@ -48,19 +50,22 @@ module.exports = {
 
       let buffer = cached.buffer;
       if (!buffer) {
+        const key = {
+          remoteJid: jid,
+          id: stanzaId || msg?.key?.id,
+          participant: contextInfo?.participant || msg?.key?.participant,
+          fromMe: false,
+        };
         const quoted = {
-          key: {
-            remoteJid: jid,
-            id: stanzaId,
-            participant: msg?.key?.participant,
-          },
+          key,
           message: quotedMessage,
         };
-        buffer = await downloadMediaMessage(
-          quoted,
-          "buffer",
-          {},
-          { logger: { level: "silent" }, reuploadRequest: sock.updateMediaMessage }
+        buffer = await viewOnceStore.downloadMediaBuffer(
+          cached.media || quotedMessage,
+          cached.type,
+          key,
+          sock,
+          quoted
         );
       }
 
@@ -75,6 +80,7 @@ module.exports = {
         await sock.sendMessage(jid, {
           image: buffer,
           caption: "👁️ View-once media revealed",
+          mimetype: cached.mimetype || "image/jpeg",
         });
       } else if (cached.type === "video") {
         await sock.sendMessage(jid, {
