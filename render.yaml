@@ -1,6 +1,6 @@
 services:
   - type: worker
-    name: phantom-bot
+    name: talksick-bot
     runtime: node
     plan: free
     buildCommand: npm install
@@ -12,5 +12,7 @@ services:
         value: ""
       - key: PREFIX
         value: "!"
+      - key: OWNER_NUMBER
+        value: "254759148318"
       - key: GEMINI_API_KEY
         value: ""

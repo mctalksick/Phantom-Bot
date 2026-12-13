@@ -1,6 +1,6 @@
 {
-  "name": "phantom-bot",
-  "description": "PHANTOM BOT - Feature-rich WhatsApp Bot",
+  "name": "talksick-bot",
+  "description": "TalkSick - Feature-rich WhatsApp Bot",
   "repository": "https://github.com/Mujaheed56/Phantom-Bot",
   "logo": "",
   "keywords": ["whatsapp", "bot", "baileys", "phantom"],
@@ -12,6 +12,10 @@
     "PREFIX": {
       "description": "Command prefix",
       "value": "!"
+    },
+    "OWNER_NUMBER": {
+      "description": "Bot owner phone number",
+      "value": "254759148318"
     },
     "GEMINI_API_KEY": {
       "description": "Google Gemini API key for AI features (free from aistudio.google.com)",
