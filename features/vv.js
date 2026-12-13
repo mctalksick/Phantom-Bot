@@ -30,9 +30,17 @@ module.exports = {
       return;
     }
 
+    let cacheHit = false;
+    let recoveryInfo = {};
     try {
       const stanzaId = contextInfo?.stanzaId || null;
       let cached = stanzaId ? viewOnceStore.getViewOnce(stanzaId) : null;
+      cacheHit = Boolean(cached);
+      console.info("[VV] cache lookup", {
+        hit: cacheHit,
+        hasBuffer: Boolean(cached?.buffer),
+        type: cached?.type || null,
+      });
 
       if (!cached) {
         const data = viewOnceStore.extractViewOnceData(quotedMessage);
@@ -58,6 +66,13 @@ module.exports = {
         if (!extracted?.media || !mediaType) {
           throw new Error("Unsupported view-once media type.");
         }
+        recoveryInfo = {
+          type: cached.type,
+          hasUrl: Boolean(extracted.media.url),
+          hasDirectPath: Boolean(extracted.media.directPath),
+          hasMediaKey: Boolean(extracted.media.mediaKey),
+        };
+        console.info("[VV] media recovery source", recoveryInfo);
 
         let downloadError;
         try {
@@ -83,6 +98,9 @@ module.exports = {
             sock,
             { key: messageKey, message: quotedMessage }
           );
+          console.info("[VV] full-message fallback", {
+            recovered: Boolean(buffer?.length),
+          });
         }
 
         if (!buffer?.length && downloadError) throw downloadError;
@@ -114,6 +132,11 @@ module.exports = {
         });
       }
     } catch (error) {
+      console.error("[VV] recovery failed", {
+        name: error?.name || "Error",
+        cacheHit,
+        ...recoveryInfo,
+      });
       await sock.sendMessage(jid, {
         text: `Could not reveal view-once media: ${error.message || "Download error"}`,
       }).catch(() => {});
