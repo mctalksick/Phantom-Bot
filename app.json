@@ -11,7 +11,7 @@
     },
     "PREFIX": {
       "description": "Command prefix",
-      "value": "!"
+      "value": "."
     },
     "OWNER_NUMBER": {
       "description": "Bot owner phone number",

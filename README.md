@@ -44,7 +44,7 @@ Edit `.env` (or `config.js`) to customize your bot:
 |---|---|---|
 | `SESSION_ID` | Session token from pairing portal | ✅ |
 | `OWNER_NUMBER` | Override bot owner phone number | ❌ |
-| `PREFIX` | Command prefix (default: `!`) | ❌ |
+| `PREFIX` | Command prefix (default: `.`) | ❌ |
 | `AUTO_READ` | Auto-read incoming messages | ❌ |
 | `AUTO_TYPING` | Show typing indicator | ❌ |
 | `TIMEZONE` | Timezone for prayer & reminders (default: `Africa/Lagos`) | ❌ |

@@ -11,7 +11,7 @@ services:
       - key: SESSION_ID
         value: ""
       - key: PREFIX
-        value: "!"
+        value: "."
       - key: OWNER_NUMBER
         value: "254759148318"
       - key: GEMINI_API_KEY

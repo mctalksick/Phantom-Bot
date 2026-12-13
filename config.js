@@ -11,7 +11,7 @@ const config = {
   CHANNEL_LINK: identity.CHANNEL_LINK,
   MENU_IMAGE_URL: identity.MENU_IMAGE_URL,
 
-  PREFIX: process.env.PREFIX || "!",
+  PREFIX: process.env.PREFIX || ".",
   SESSION_ID: cleanEnv("SESSION_ID"),
 
   GEMINI_API_KEY: cleanEnv("GEMINI_API_KEY"),
