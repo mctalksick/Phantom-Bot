@@ -56,7 +56,7 @@ function validateConfig() {
   }
 
   if (!config.GEMINI_API_KEY && !config.GROK_API_KEY && !config.DEEPSEEK_API_KEY) {
-    warnings.push("No AI API keys set in .env — AI features (autoreply, !ai, !grok, etc.) will be disabled");
+    warnings.push("No AI API keys set in .env — AI features (autoreply, .ai, .grok, etc.) will be disabled");
   }
   if (!config.GEMINI_API_KEY) {
     warnings.push("GEMINI_API_KEY not set in .env — primary AI model unavailable");
