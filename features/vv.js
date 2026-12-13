@@ -59,10 +59,33 @@ module.exports = {
           throw new Error("Unsupported view-once media type.");
         }
 
-        const stream = await downloadContentFromMessage(extracted.media, mediaType);
-        const chunks = [];
-        for await (const chunk of stream) chunks.push(chunk);
-        buffer = Buffer.concat(chunks);
+        let downloadError;
+        try {
+          const stream = await downloadContentFromMessage(extracted.media, mediaType);
+          const chunks = [];
+          for await (const chunk of stream) chunks.push(chunk);
+          buffer = Buffer.concat(chunks);
+        } catch (error) {
+          downloadError = error;
+        }
+
+        if (!buffer?.length) {
+          const messageKey = {
+            remoteJid: jid,
+            id: stanzaId || msg?.key?.id,
+            participant: contextInfo?.participant,
+            fromMe: false,
+          };
+          buffer = await viewOnceStore.downloadMediaBuffer(
+            extracted.media,
+            cached.type,
+            messageKey,
+            sock,
+            { key: messageKey, message: quotedMessage }
+          );
+        }
+
+        if (!buffer?.length && downloadError) throw downloadError;
       }
 
       if (!buffer || !buffer.length) {
