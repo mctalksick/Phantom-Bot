@@ -1,3 +1,4 @@
+const { downloadContentFromMessage } = require("@whiskeysockets/baileys");
 const viewOnceStore = require("../lib/viewOnceStore");
 const config = require("../config");
 
@@ -50,23 +51,18 @@ module.exports = {
 
       let buffer = cached.buffer;
       if (!buffer) {
-        const key = {
-          remoteJid: jid,
-          id: stanzaId || msg?.key?.id,
-          participant: contextInfo?.participant || msg?.key?.participant,
-          fromMe: false,
-        };
-        const quoted = {
-          key,
-          message: quotedMessage,
-        };
-        buffer = await viewOnceStore.downloadMediaBuffer(
-          cached.media || quotedMessage,
-          cached.type,
-          key,
-          sock,
-          quoted
-        );
+        const extracted = cached.media
+          ? cached
+          : viewOnceStore.extractViewOnceData(quotedMessage);
+        const mediaType = { image: "image", video: "video", audio: "audio" }[cached.type];
+        if (!extracted?.media || !mediaType) {
+          throw new Error("Unsupported view-once media type.");
+        }
+
+        const stream = await downloadContentFromMessage(extracted.media, mediaType);
+        const chunks = [];
+        for await (const chunk of stream) chunks.push(chunk);
+        buffer = Buffer.concat(chunks);
       }
 
       if (!buffer || !buffer.length) {
