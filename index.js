@@ -1,6 +1,6 @@
 const config = require("./config");
-const { startBot } = require("./lib/connect");
 const { decodeSession } = require("./lib/sessionExport");
+const { getPairedOwnerNumber } = require("./lib/pairedOwner");
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
@@ -68,7 +68,17 @@ async function main() {
     }
 
     if (fs.existsSync(credsPath)) {
+      const credentials = JSON.parse(fs.readFileSync(credsPath, "utf8"));
+      const pairedOwnerNumber = getPairedOwnerNumber(credentials);
+      if (pairedOwnerNumber) {
+        config.OWNER_NUMBER = pairedOwnerNumber;
+        console.log("[Main] Owner number detected from the paired WhatsApp account.");
+      } else {
+        console.warn("[Main] Could not detect the paired account's phone number; using configured OWNER_NUMBER fallback.");
+      }
+
       console.log("[Main] Credentials ready. Connecting bot...");
+      const { startBot } = require("./lib/connect");
       await startBot();
     } else {
       console.log("[Main] No valid credentials found. Check your SESSION_ID in config.js.");

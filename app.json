@@ -14,8 +14,8 @@
       "value": "."
     },
     "OWNER_NUMBER": {
-      "description": "Bot owner phone number",
-      "value": "254759148318"
+      "description": "Fallback owner number if it cannot be detected from the paired WhatsApp account",
+      "value": ""
     },
     "GEMINI_API_KEY": {
       "description": "Google Gemini API key for AI features (free from aistudio.google.com)",

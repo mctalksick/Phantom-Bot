@@ -43,7 +43,7 @@ Edit `.env` (or `config.js`) to customize your bot:
 | Setting | Description | Required |
 |---|---|---|
 | `SESSION_ID` | Session token from pairing portal | ✅ |
-| `OWNER_NUMBER` | Override bot owner phone number | ❌ |
+| `OWNER_NUMBER` | Fallback owner number; the paired WhatsApp account is detected automatically when possible | ❌ |
 | `PREFIX` | Command prefix (default: `.`) | ❌ |
 | `AUTO_READ` | Auto-read incoming messages | ❌ |
 | `AUTO_TYPING` | Show typing indicator | ❌ |
